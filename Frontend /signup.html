@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Sign Up</h2>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <input type="password" id="confirm" placeholder="Confirm Password">
+
+    <button onclick="signup()">Sign Up</button>
+
+    <a href="login.html">Already have an account? Login</a>
+</div>
+
+<script>
+function signup() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    // 🔴 STEP 1: Empty check
+    if (username === "" || password === "" || confirm === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    // 🔴 STEP 2: Password match check (ADD HERE)
+    if (password !== confirm) {
+        alert("Passwords do not match");
+        return;
+    }
+
+    // 🔴 STEP 3: Password length check (ADD HERE)
+    if (password.length < 6) {
+        alert("Password must be 6+ characters");
+        return;
+    }
+
+    // ✅ STEP 4: Continue signup (your existing code below)
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let exists = users.find(user => user.username === username);
+
+    if (exists) {
+        alert("User already exists!");
+        return;
+    }
+
+    users.push({ username, password });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Signup successful!");
+    window.location.href = "login.html";
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>
